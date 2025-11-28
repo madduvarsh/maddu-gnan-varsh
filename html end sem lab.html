@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<!-- saved from url=(0042)file:///C:/Users/tallu/Downloads/demo.html -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
+  <title>Student Registration</title>
+  <style>
+    .step { display: none; }
+  </style>
+</head>
+<body>
+  <h2>Student Registration</h2>
+
+  <!-- Step 1 -->
+  <div id="step1" class="step" style="display:block;">
+    <label>Name:</label><br>
+    <input type="text" id="name"><br><br>
+    <label>Email:</label><br>
+    <input type="email" id="email"><br><br>
+    <button onclick="nextStep()">Next</button>
+  </div>
+
+  <!-- Step 2 -->
+  <div id="step2" class="step">
+    <h3>Confirm Your Details</h3>
+    <p><strong>Name:</strong> <span id="displayName"></span></p>
+    <p><strong>Email:</strong> <span id="displayEmail"></span></p>
+    <button onclick="prevStep()">Back</button>
+    <button onclick="submitForm()">Submit</button>
+  </div>
+
+  <script>
+    function nextStep() {
+      // Get values
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+
+      if(name === "" || email === "") {
+        alert("Please fill all fields!");
+        return;
+      }
+
+      // Show summary
+      document.getElementById('displayName').innerText = name;
+      document.getElementById('displayEmail').innerText = email;
+
+      // Move to step 2
+      document.getElementById('step1').style.display = "none";
+      document.getElementById('step2').style.display = "block";
+    }
+
+    function prevStep() {
+      document.getElementById('step2').style.display = "none";
+      document.getElementById('step1').style.display = "block";
+    }
+
+    function submitForm() {
+      alert("Form Submitted!");
+    }
+  </script>
+
+</body></html>
